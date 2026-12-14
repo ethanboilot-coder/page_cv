@@ -23,6 +23,14 @@
 
 html {
   scroll-behavior: smooth;
+  min-height: 100%;
+  background-color: var(--espace);
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(120, 60, 220, .35), transparent 55%),
+    radial-gradient(ellipse at 85% 35%, rgba(40, 110, 220, .28), transparent 50%),
+    radial-gradient(ellipse at 30% 80%, rgba(200, 70, 180, .18), transparent 55%),
+    linear-gradient(180deg, var(--nuit) 0%, var(--espace) 100%);
+  background-attachment: fixed;
 }
 
 body {
@@ -32,12 +40,6 @@ body {
   font-size: 1rem; /* 16 px */
   line-height: 1.6;
   color: var(--texte);
-  background:
-    radial-gradient(ellipse at 15% 10%, rgba(120, 60, 220, .35), transparent 55%),
-    radial-gradient(ellipse at 85% 35%, rgba(40, 110, 220, .28), transparent 50%),
-    radial-gradient(ellipse at 30% 80%, rgba(200, 70, 180, .18), transparent 55%),
-    linear-gradient(180deg, var(--nuit) 0%, var(--espace) 100%);
-  background-attachment: fixed;
   min-height: 100vh;
 }
 
@@ -239,7 +241,7 @@ a {
   --lueur: rgba(235, 205, 140, .45);
 }
 /* Anneau de Saturne */
-.saturne::after {
+.planete.saturne::after {
   content: "";
   position: absolute;
   top: calc(.35rem + 17px - 6px);
@@ -274,11 +276,39 @@ h2 {
   color: var(--titre);
   margin: 0 0 1rem;
 }
+/* Planète devant chaque titre de section (même planète que dans le menu) */
+h2 {
+  position: relative;
+}
 h2::before {
-  content: "✦";
-  color: var(--cyan);
-  font-size: 1rem;
-  text-shadow: 0 0 10px var(--cyan);
+  content: "";
+  flex: none;
+  width: calc(var(--taille, 28px) * .85);
+  height: calc(var(--taille, 28px) * .85);
+  border-radius: 50%;
+  background: var(--surface, radial-gradient(circle at 35% 35%, #fff, #cdb8ff 60%, #5b2bc4));
+  box-shadow:
+    inset -5px -4px 8px rgba(0, 0, 0, .6),
+    inset 2px 2px 5px rgba(255, 255, 255, .25),
+    0 0 12px var(--lueur, rgba(143, 214, 255, .35));
+}
+/* Anneau de Saturne devant « Centres d'intérêt » */
+h2.saturne {
+  gap: 1rem;
+  padding-left: 12px;
+}
+h2.saturne::after {
+  content: "";
+  position: absolute;
+  left: calc(12px + 34px * .85 / 2);
+  top: 50%;
+  width: 52px;
+  height: 10px;
+  border: 2px solid rgba(235, 212, 160, .9);
+  border-top-color: rgba(235, 212, 160, .35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-16deg);
+  pointer-events: none;
 }
 h3 {
   font-size: 1.1rem;
