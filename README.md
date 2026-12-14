@@ -36,17 +36,25 @@ Pas de dossier `js/` ni `img/` : la page n'a besoin d'aucun script ni d'aucune i
 
 ## Auto-évaluation
 
+Tests faits le 14/12/2026 sur https://ethanboilot-coder.github.io/page_cv/
+
 | Outil | Résultat |
 |---|---|
-| W3C (https://validator.w3.org/) | … erreur(s) / … avertissement(s) |
-| Outiref (https://www.outiref.fr/) | H1 unique : … ; hiérarchie H2–H3 : … |
-| PageSpeed mobile (https://pagespeed.web.dev/?hl=fr) | Performance … · Accessibilité … · Bonnes pratiques … · SEO … |
+| W3C (https://validator.w3.org/) | **0 erreur, 0 avertissement** |
+| Outiref (https://www.outiref.fr/) | **H1 unique** (« Ethan Boilot ») ; hiérarchie **H2 → H3 correcte**, sans niveau sauté ; title de 67 caractères (12 mots, affiché en entier par Google) |
+| PageSpeed mobile (https://pagespeed.web.dev/?hl=fr) | Performance **100** · Accessibilité **100** · Bonnes pratiques **100** · SEO **100** |
+
+### Analyse
+
+- Les très bons scores PageSpeed viennent du choix de ne pas utiliser Bootstrap ni JavaScript : la page charge un seul fichier CSS d'environ 4 ko et la police du système.
+- L'accessibilité à 100 s'explique par les contrastes forts, la taille de police de 16 px, le lien d'évitement et le focus visible au clavier.
+- Remarque d'Outiref non corrigée : l'URL contient un tiret bas (`page_cv`). C'est le nom de dépôt imposé par le TP, je l'ai donc gardé.
 
 ### Améliorations entre la V1 et la version finale
 
-- V1 : CV Word transformé en page HTML (contenu repris de `cv.md`).
-- Suppression des données personnelles du CV papier (téléphone, adresse, e-mail, date de naissance, situation familiale) pour respecter la consigne de confidentialité.
+- V1 : CV Word transformé en page HTML (contenu d'abord rédigé dans `cv.md`).
+- Suppression des données personnelles du CV papier (téléphone, adresse, e-mail, date de naissance, situation familiale) pour respecter la consigne de confidentialité ; contact uniquement par le profil GitHub.
 - Bootstrap retiré au profit d'une petite feuille CSS : moins de fichiers à charger, meilleur score de performance.
-- Ajout de la `meta description`, d'un `<title>` précis et de la navigation par ancres.
+- Ajout d'un `<title>` précis, de la `meta description` et de la navigation par ancres.
 - Ajout d'un lien d'évitement et d'un focus visible pour la navigation au clavier.
-- … (à compléter avec les corrections demandées par les validateurs)
+- Après l'audit Outiref : `meta description` allongée de 163 à plus de 200 caractères, comme conseillé (200 à 300 signes), avec des mots-clés utiles (Saint-Étienne, réseau, stages).
