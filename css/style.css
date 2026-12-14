@@ -988,3 +988,41 @@ body.aspiration {
   pointer-events: none;
   opacity: 0;
 }
+
+/* --- Combo cosmique (clic sur le trou noir pendant l'explosion du système solaire) --- */
+.explosion-page.arc-en-ciel {
+  background:
+    radial-gradient(circle at var(--x) var(--y),
+      #fff 0, rgba(255, 255, 255, .95) 6%, rgba(255, 120, 200, .7) 14%,
+      rgba(255, 210, 90, .6) 22%, rgba(100, 230, 160, .5) 30%,
+      rgba(90, 180, 255, .45) 38%, rgba(170, 110, 255, .35) 48%, transparent 72%);
+}
+.onde-page.onde-combo {
+  border-color: rgba(190, 240, 255, .95);
+  box-shadow: 0 0 30px rgba(127, 227, 255, .9), inset 0 0 20px rgba(255, 120, 200, .7);
+}
+.annonce-cosmique {
+  position: fixed;
+  left: 50%;
+  top: 45%;
+  z-index: 60;
+  margin: 0;
+  padding: .8rem 1.4rem;
+  max-width: 90vw;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(205, 184, 255, .5);
+  border-radius: 999px;
+  background: rgba(14, 11, 38, .85);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(143, 214, 255, .8);
+  box-shadow: 0 0 30px rgba(143, 110, 255, .5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s;
+}
+.annonce-cosmique.visible {
+  opacity: 1;
+}
