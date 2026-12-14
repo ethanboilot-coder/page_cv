@@ -56,7 +56,7 @@
 ## Centres d'intérêt
 
 - Basket-ball en club (esprit d'équipe)
-- Voyages : États-Unis, Italie, Espagne, Mongolie (curiosité, persévérance)
+- Voyages : États-Unis, Italie, Espagne, Martinique (curiosité, persévérance)
 
 ## Contact
 

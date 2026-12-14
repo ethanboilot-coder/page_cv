@@ -158,6 +158,106 @@ a {
   text-decoration: underline;
 }
 
+/* Menu : planètes du système solaire */
+.nav-list {
+  align-items: flex-end;
+  gap: .5rem .75rem;
+}
+.nav-list a.planete {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .45rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: .95rem;
+}
+.nav-list a.planete:hover {
+  background: rgba(143, 110, 255, .15);
+  box-shadow: none;
+}
+.planete::before {
+  content: "";
+  display: block;
+  width: var(--taille, 28px);
+  height: var(--taille, 28px);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow:
+    inset -6px -5px 10px rgba(0, 0, 0, .6),
+    inset 3px 3px 6px rgba(255, 255, 255, .25),
+    0 0 14px var(--lueur, rgba(143, 214, 255, .35));
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.planete:hover::before,
+.planete:focus-visible::before {
+  transform: scale(1.18) rotate(-12deg);
+  box-shadow:
+    inset -6px -5px 10px rgba(0, 0, 0, .55),
+    inset 3px 3px 6px rgba(255, 255, 255, .3),
+    0 0 24px var(--lueur, rgba(143, 214, 255, .6));
+}
+
+.mercure {
+  --taille: 22px;
+  --surface: radial-gradient(circle at 35% 35%, #e6e1da, #9a938c 55%, #4a4541);
+  --lueur: rgba(200, 195, 190, .35);
+}
+.venus {
+  --taille: 28px;
+  --surface: radial-gradient(circle at 35% 35%, #fff3c8, #e6b964 55%, #8a5a1f);
+  --lueur: rgba(240, 190, 100, .45);
+}
+.terre {
+  --taille: 30px;
+  --surface:
+    radial-gradient(circle at 62% 38%, #3fa34d 0 16%, transparent 17%),
+    radial-gradient(circle at 34% 68%, #3fa34d 0 13%, transparent 14%),
+    radial-gradient(circle at 30% 30%, #ffffff 0 6%, transparent 7%),
+    radial-gradient(circle at 35% 35%, #8fd6ff, #2563c9 55%, #0b2a66);
+  --lueur: rgba(110, 180, 255, .55);
+}
+.mars {
+  --taille: 24px;
+  --surface: radial-gradient(circle at 35% 35%, #ffb38a, #d2552b 55%, #6e1f0c);
+  --lueur: rgba(230, 100, 60, .45);
+}
+.jupiter {
+  --taille: 40px;
+  --surface:
+    radial-gradient(ellipse at 65% 62%, #b5532f 0 9%, transparent 10%),
+    linear-gradient(172deg, #ecd6b0 0 14%, #c08a5a 14% 24%, #f2dfbd 24% 38%,
+      #b0704a 38% 48%, #ead4af 48% 63%, #c98e62 63% 76%, #e8d5b5 76%);
+  --lueur: rgba(230, 180, 130, .45);
+}
+.saturne {
+  --taille: 34px;
+  --surface: radial-gradient(circle at 35% 35%, #fff0c9, #e0c07a 55%, #8b6a2c);
+  --lueur: rgba(235, 205, 140, .45);
+}
+/* Anneau de Saturne */
+.saturne::after {
+  content: "";
+  position: absolute;
+  top: calc(.35rem + 17px - 6px);
+  left: 50%;
+  width: 62px;
+  height: 12px;
+  border: 2px solid rgba(235, 212, 160, .9);
+  border-top-color: rgba(235, 212, 160, .35);
+  border-radius: 50%;
+  transform: translateX(-50%) rotate(-16deg);
+  pointer-events: none;
+}
+.uranus {
+  --taille: 30px;
+  --surface: radial-gradient(circle at 35% 35%, #e6fcff, #7fd8e6 55%, #2a7f91);
+  --lueur: rgba(127, 216, 230, .5);
+}
+
 /* Sections */
 main section {
   padding: 2rem 0;
@@ -324,8 +424,13 @@ h3 {
   }
   .card,
   .btn,
-  .nav-list a {
+  .nav-list a,
+  .planete::before {
     transition: none;
+  }
+  .planete:hover::before,
+  .planete:focus-visible::before {
+    transform: none;
   }
   .card:hover,
   .btn:hover {

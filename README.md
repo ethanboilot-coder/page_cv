@@ -58,4 +58,6 @@ Tests faits le 14/12/2026 sur https://ethanboilot-coder.github.io/page_cv/
 - Ajout d'un `<title>` précis, de la `meta description` et de la navigation par ancres.
 - Ajout d'un lien d'évitement et d'un focus visible pour la navigation au clavier.
 - Nouveau thème « galaxie » : fond étoilé et nébuleuses dessinés uniquement en CSS (dégradés, aucune image), cartes en verre dépoli, chronologie façon constellation ; animation coupée si l'utilisateur a demandé moins de mouvements (`prefers-reduced-motion`).
+- Menu de navigation transformé en planètes du système solaire (de Mercure à Uranus), dessinées en CSS ; le texte de chaque lien reste le nom de la section pour l'accessibilité.
+- Ajout d'un numéro de version au fichier CSS (`style.css?v=3`) pour que les navigateurs chargent tout de suite le nouveau style.
 - Après l'audit Outiref : `meta description` allongée de 163 à plus de 200 caractères, comme conseillé (200 à 300 signes), avec des mots-clés utiles (Saint-Étienne, réseau, stages).
