@@ -1,14 +1,18 @@
-/* CV Ethan Boilot – mobile first, police système, aucun framework */
+/* CV Ethan Boilot – thème galaxie
+   Mobile first, police système, aucun framework, aucune image :
+   les étoiles et nébuleuses sont dessinées en CSS (dégradés). */
 
 :root {
-  --bleu: #0b3d91;
-  --bleu-fonce: #072a66;
-  --texte: #1f2328;
-  --texte-doux: #4a5058;
-  --fond: #f6f8fa;
-  --carte: #ffffff;
-  --bordure: #d0d7de;
-  --accent: #e8f0fe;
+  --espace: #070512;
+  --nuit: #0e0b26;
+  --violet: #2a1458;
+  --texte: #ece9fb;
+  --texte-doux: #bdb7dd;
+  --titre: #cdb8ff;
+  --cyan: #8fd6ff;
+  --carte: rgba(255, 255, 255, .06);
+  --bordure: rgba(205, 184, 255, .25);
+  --halo: rgba(143, 110, 255, .35);
 }
 
 *,
@@ -22,12 +26,58 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-size: 1rem; /* 16 px */
   line-height: 1.6;
   color: var(--texte);
-  background: var(--fond);
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(120, 60, 220, .35), transparent 55%),
+    radial-gradient(ellipse at 85% 35%, rgba(40, 110, 220, .28), transparent 50%),
+    radial-gradient(ellipse at 30% 80%, rgba(200, 70, 180, .18), transparent 55%),
+    linear-gradient(180deg, var(--nuit) 0%, var(--espace) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Champ d'étoiles (deux couches qui scintillent doucement) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-repeat: repeat;
+}
+body::before {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 280px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 190px, #e9dcff, transparent),
+    radial-gradient(1.5px 1.5px at 330px 220px, #fff, transparent);
+  background-size: 360px 260px;
+  opacity: .8;
+  animation: scintille 6s ease-in-out infinite alternate;
+}
+body::after {
+  background-image:
+    radial-gradient(1px 1px at 50px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 170px 20px, #bfe3ff, transparent),
+    radial-gradient(1px 1px at 240px 200px, #fff, transparent),
+    radial-gradient(1px 1px at 400px 90px, #f1e6ff, transparent),
+    radial-gradient(1.5px 1.5px at 310px 300px, #fff, transparent);
+  background-size: 470px 340px;
+  opacity: .5;
+  animation: scintille 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes scintille {
+  from { opacity: .35; }
+  to   { opacity: .9; }
 }
 
 .container {
@@ -44,7 +94,7 @@ body {
   top: 0;
   padding: .5rem 1rem;
   background: #fff;
-  color: var(--bleu-fonce);
+  color: #1b0f45;
   z-index: 10;
 }
 .skip-link:focus {
@@ -53,28 +103,35 @@ body {
 
 /* Focus bien visible */
 a:focus-visible {
-  outline: 3px solid #ffbf47;
-  outline-offset: 2px;
+  outline: 3px solid #ffd479;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 a {
-  color: var(--bleu);
+  color: var(--cyan);
 }
 
 /* En-tête */
 .site-header {
-  background: var(--bleu-fonce);
-  color: #fff;
-  padding: 2rem 0 1rem;
+  padding: 3rem 0 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid var(--bordure);
+  background: linear-gradient(180deg, rgba(42, 20, 88, .55), rgba(14, 11, 38, 0));
 }
 .site-header h1 {
   margin: 0;
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: .02em;
+  color: #fff;
+  text-shadow: 0 0 18px var(--halo), 0 0 40px rgba(143, 214, 255, .25);
 }
 .subtitle {
-  margin: .5rem 0 1rem;
+  margin: .6rem auto 1.25rem;
+  max-width: 38rem;
   font-size: 1.05rem;
+  color: var(--texte-doux);
 }
 .nav-list {
   list-style: none;
@@ -82,46 +139,61 @@ a {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem .5rem;
+  justify-content: center;
+  gap: .4rem;
 }
 .nav-list a {
   display: inline-block;
-  padding: .4rem .6rem;
-  color: #fff;
+  padding: .4rem .8rem;
+  color: var(--texte);
   text-decoration: none;
-  border-radius: 4px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .04);
+  transition: background .2s, box-shadow .2s;
 }
 .nav-list a:hover {
-  background: rgba(255, 255, 255, .15);
+  background: rgba(143, 110, 255, .2);
+  box-shadow: 0 0 12px var(--halo);
   text-decoration: underline;
 }
 
 /* Sections */
 main section {
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--bordure);
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(205, 184, 255, .12);
 }
 main section:last-child {
   border-bottom: 0;
 }
 h2 {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
   font-size: 1.5rem;
-  color: var(--bleu-fonce);
+  color: var(--titre);
   margin: 0 0 1rem;
+}
+h2::before {
+  content: "✦";
+  color: var(--cyan);
+  font-size: 1rem;
+  text-shadow: 0 0 10px var(--cyan);
 }
 h3 {
   font-size: 1.1rem;
   margin: 0 0 .25rem;
+  color: #fff;
 }
 
 .highlight {
-  background: var(--accent);
-  border-left: 4px solid var(--bleu);
+  background: rgba(143, 110, 255, .14);
+  border-left: 4px solid var(--cyan);
   padding: .75rem 1rem;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
-/* Grille de cartes */
+/* Grille de cartes « verre dépoli » */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -130,18 +202,28 @@ h3 {
 .card {
   background: var(--carte);
   border: 1px solid var(--bordure);
-  border-radius: 8px;
-  padding: 1rem;
+  border-radius: 14px;
+  padding: 1.1rem;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(143, 214, 255, .55);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .35), 0 0 18px var(--halo);
 }
 .card ul {
   margin: .5rem 0 0;
   padding-left: 1.2rem;
 }
+.card li::marker {
+  color: var(--cyan);
+}
 .card p {
   margin: .5rem 0 0;
 }
 
-/* Chronologie */
+/* Chronologie façon constellation */
 .timeline {
   list-style: none;
   margin: 0;
@@ -149,8 +231,8 @@ h3 {
 }
 .timeline > li {
   position: relative;
-  padding: 0 0 1.25rem 1.25rem;
-  border-left: 3px solid var(--bleu);
+  padding: 0 0 1.5rem 1.5rem;
+  border-left: 2px dashed rgba(143, 214, 255, .45);
 }
 .timeline > li:last-child {
   padding-bottom: 0;
@@ -158,12 +240,13 @@ h3 {
 .timeline > li::before {
   content: "";
   position: absolute;
-  left: -8px;
-  top: .35rem;
-  width: 13px;
-  height: 13px;
+  left: -7px;
+  top: .4rem;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--bleu);
+  background: #fff;
+  box-shadow: 0 0 8px #fff, 0 0 16px var(--cyan);
 }
 .timeline p {
   margin: .25rem 0;
@@ -180,29 +263,37 @@ h3 {
 .tags {
   padding-left: 1.2rem;
 }
+.tags li::marker {
+  color: var(--cyan);
+}
 
 /* Bouton de contact */
 .btn {
   display: inline-block;
-  padding: .75rem 1.25rem;
-  background: var(--bleu);
+  padding: .8rem 1.4rem;
+  background: linear-gradient(135deg, #5b2bc4, #1f5fcf);
   color: #fff;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 999px;
   font-weight: 600;
+  box-shadow: 0 0 16px var(--halo);
+  transition: box-shadow .2s, transform .2s;
 }
 .btn:hover {
-  background: var(--bleu-fonce);
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px rgba(143, 214, 255, .55);
   text-decoration: underline;
 }
 
 /* Pied de page */
 .site-footer {
-  background: var(--bleu-fonce);
-  color: #fff;
-  padding: 1rem 0;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  padding: 1.25rem 0;
   margin-top: 1rem;
   font-size: .95rem;
+  text-align: center;
+  background: rgba(7, 5, 18, .6);
 }
 
 /* Tablette et plus */
@@ -211,7 +302,7 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
   .site-header h1 {
-    font-size: 2.5rem;
+    font-size: 3rem;
   }
 }
 
@@ -222,8 +313,22 @@ h3 {
   }
 }
 
+/* Respect des préférences : pas d'animation */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  body::before,
+  body::after {
+    animation: none;
+  }
+  .card,
+  .btn,
+  .nav-list a {
+    transition: none;
+  }
+  .card:hover,
+  .btn:hover {
+    transform: none;
   }
 }
