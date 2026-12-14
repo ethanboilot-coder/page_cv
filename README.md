@@ -14,11 +14,13 @@ CV web statique (HTML + CSS, sans framework) réalisé pour le TP « CV Web – 
 ├─ index.html      page du CV
 ├─ cv.md           contenu du CV rédigé en Markdown (étape 1 du TP)
 ├─ css/
-│  └─ style.css    mise en page responsive (mobile first)
+│  └─ style.css    mise en page responsive (mobile first) et décor spatial
+├─ js/
+│  └─ app.js       petit script de l'animation du trou noir (chargé avec defer)
 └─ README.md
 ```
 
-Pas de dossier `js/` ni `img/` : la page n'a besoin d'aucun script ni d'aucune image, ce qui la rend plus légère et plus rapide.
+Pas de dossier `img/` : la page n'utilise aucune image (tout le décor est en CSS et en SVG intégré), ce qui la rend plus légère et plus rapide.
 
 ## Choix techniques
 
@@ -26,7 +28,7 @@ Pas de dossier `js/` ni `img/` : la page n'a besoin d'aucun script ni d'aucune i
 - **Responsive** : CSS mobile first, grille CSS (`grid`) et `flexbox`, deux media queries (640 px et 900 px), aucun défilement horizontal.
 - **Accessibilité** : police ≥ 16 px, contrastes élevés (texte foncé sur fond clair, blanc sur bleu foncé), focus clavier bien visible, lien « Aller au contenu principal », liens explicites.
 - **SEO** : `<title>` descriptif, `<meta name="description">`, `lang="fr"`, ancres lisibles (`#competences`, `#projets`…).
-- **Performance** : une seule feuille CSS d'environ 4 ko, police système (aucune police web), pas de Bootstrap ni de JavaScript.
+- **Performance** : une seule feuille CSS (environ 25 ko), police système (aucune police web), pas de Bootstrap ; un seul petit script, chargé avec `defer`.
 
 ## Publication (GitHub Pages)
 
@@ -61,5 +63,6 @@ Tests faits le 14/12/2026 sur https://ethanboilot-coder.github.io/page_cv/
 - Menu de navigation transformé en planètes du système solaire (de Mercure à Uranus), dessinées en CSS ; le texte de chaque lien reste le nom de la section pour l'accessibilité.
 - La même planète est affichée devant le titre de chaque section, pour faire le lien visuel avec le menu.
 - Décor spatial animé en arrière-plan : galaxies spirales qui tournent, trou noir avec disque d'accrétion, étoiles qui scintillent, étoiles filantes, comète, satellite, petites fusées et voiture volante rouge à réacteurs pilotée par un astronaute qui passent de temps en temps, et un petit système solaire qui explose en supernova puis se reforme. Un crocodile intergalactique en armure futuriste sort du trou noir, traverse l'espace et se fait souffler par l'explosion (les deux animations partagent le même cycle de 40 s pour rester synchronisées). Tout est en CSS et en petits SVG intégrés (aucune image), seules `transform` et `opacity` sont animées, le décor est masqué pour les lecteurs d'écran (`aria-hidden`) et figé si l'utilisateur demande moins d'animations.
-- Ajout d'un numéro de version au fichier CSS (`style.css?v=8`) pour que les navigateurs chargent tout de suite le nouveau style.
+- Easter egg : un clic sur le trou noir aspire toute la page en spirale ; 5 secondes plus tard, tout réapparaît dans une explosion. Petit script `js/app.js` chargé avec `defer`, API Web Animations, bouton accessible au clavier avec un libellé (`aria-label`), version simplifiée (fondu) si l'utilisateur demande moins d'animations.
+- Ajout d'un numéro de version au fichier CSS (`style.css?v=9`) pour que les navigateurs chargent tout de suite le nouveau style.
 - Après l'audit Outiref : `meta description` allongée de 163 à plus de 200 caractères, comme conseillé (200 à 300 signes), avec des mots-clés utiles (Saint-Étienne, réseau, stages).
