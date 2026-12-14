@@ -553,8 +553,8 @@ h3 {
     rgba(255, 140, 50, .15), rgba(255, 200, 110, .95), rgba(255, 245, 215, 1),
     rgba(255, 150, 60, .8), rgba(200, 70, 30, .25), rgba(255, 170, 70, .7),
     rgba(255, 230, 180, .9), rgba(255, 140, 50, .15));
-  -webkit-mask: radial-gradient(closest-side, transparent 40%, #000 46%, #000 72%, transparent 100%);
-  mask: radial-gradient(closest-side, transparent 40%, #000 46%, #000 72%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 40%, #000 46%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, transparent 40%, #000 46%, #000 72%, transparent 100%);
   transform: scaleY(.26) rotate(0deg);
   animation: accretion 9s linear infinite;
 }
@@ -667,7 +667,7 @@ h3 {
   animation: derive 70s linear infinite;
 }
 #satellite .balise {
-  animation: clignote 1.2s steps(2, jump-none) infinite;
+  animation: clignote 1.2s steps(1, end) infinite;
 }
 @keyframes derive {
   0% { transform: translateX(-60px) translateY(0) rotate(-8deg); }
@@ -914,7 +914,7 @@ h3 {
   animation: flamme .15s ease-in-out infinite alternate;
 }
 #crocodile .antenne {
-  animation: clignote 1s steps(2, jump-none) infinite;
+  animation: clignote 1s steps(1, end) infinite;
 }
 
 @media (max-width: 639px) {
@@ -968,13 +968,17 @@ body.aspiration {
 /* --- Explosion de retour --- */
 .explosion-page {
   position: fixed;
-  inset: 0;
+  left: var(--x);
+  top: var(--y);
+  width: 300vmax;
+  height: 300vmax;
+  transform: translate(-50%, -50%);
   z-index: 50;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at var(--x) var(--y),
-    #fff 0, rgba(255, 245, 220, .95) 8%, rgba(255, 180, 100, .6) 22%,
-    rgba(150, 100, 255, .3) 42%, transparent 70%);
+  background: radial-gradient(circle closest-side,
+    #fff 0, rgba(255, 245, 220, .95) 5%, rgba(255, 180, 100, .6) 15%,
+    rgba(150, 100, 255, .3) 28%, transparent 46%);
 }
 .onde-page {
   position: fixed;
@@ -991,10 +995,10 @@ body.aspiration {
 /* --- Combo cosmique (clic sur le trou noir pendant l'explosion du système solaire) --- */
 .explosion-page.arc-en-ciel {
   background:
-    radial-gradient(circle at var(--x) var(--y),
-      #fff 0, rgba(255, 255, 255, .95) 6%, rgba(255, 120, 200, .7) 14%,
-      rgba(255, 210, 90, .6) 22%, rgba(100, 230, 160, .5) 30%,
-      rgba(90, 180, 255, .45) 38%, rgba(170, 110, 255, .35) 48%, transparent 72%);
+    radial-gradient(circle closest-side,
+      #fff 0, rgba(255, 255, 255, .95) 4%, rgba(255, 120, 200, .7) 9%,
+      rgba(255, 210, 90, .6) 14%, rgba(100, 230, 160, .5) 20%,
+      rgba(90, 180, 255, .45) 25%, rgba(170, 110, 255, .35) 32%, transparent 48%);
 }
 .onde-page.onde-combo {
   border-color: rgba(190, 240, 255, .95);
