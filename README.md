@@ -38,18 +38,28 @@ Pas de dossier `img/` : la page n'utilise aucune image (tout le décor est en CS
 
 ## Auto-évaluation
 
-Tests faits le 14/12/2026 sur https://ethanboilot-coder.github.io/page_cv/
+Tests refaits le 14/12/2026 sur la **version finale** en ligne : https://ethanboilot-coder.github.io/page_cv/
 
 | Outil | Résultat |
 |---|---|
-| W3C (https://validator.w3.org/) | **0 erreur, 0 avertissement** |
-| Outiref (https://www.outiref.fr/) | **H1 unique** (« Ethan Boilot ») ; hiérarchie **H2 → H3 correcte**, sans niveau sauté ; title de 67 caractères (12 mots, affiché en entier par Google) |
+| W3C HTML (https://validator.w3.org/) | **0 erreur, 0 avertissement** |
+| W3C CSS (https://jigsaw.w3.org/css-validator/) | **0 erreur** (5 erreurs corrigées, voir plus bas) |
+| Outiref (https://www.outiref.fr/) | **H1 unique** (« Ethan Boilot ») ; hiérarchie **H1 → H2 → H3 correcte**, sans niveau sauté ; title de 67 caractères (12 mots, affiché en entier par Google) ; meta description de 211 caractères |
 | PageSpeed mobile (https://pagespeed.web.dev/?hl=fr) | Performance **100** · Accessibilité **100** · Bonnes pratiques **100** · SEO **100** |
+| PageSpeed ordinateur | Performance **100** · Accessibilité **100** · Bonnes pratiques **100** · SEO **100** |
+
+Vérifications manuelles :
+
+- **Responsive** : testé à 320, 390, 768 et 1366 px de large, aucun défilement horizontal.
+- **Police** : tous les textes font au moins 16 px.
+- **Clavier** : ordre de tabulation logique (lien d'évitement → menu → contenu → bouton de contact → boutons des animations), focus toujours visible.
+- **Confidentialité** : ni téléphone, ni adresse, ni e-mail, ni date de naissance ; contact uniquement par le profil GitHub.
 
 ### Analyse
 
-- Les très bons scores PageSpeed viennent du choix de ne pas utiliser Bootstrap ni JavaScript : la page charge un seul fichier CSS d'environ 4 ko et la police du système.
-- L'accessibilité à 100 s'explique par les contrastes forts, la taille de police de 16 px, le lien d'évitement et le focus visible au clavier.
+- Les très bons scores PageSpeed viennent du choix de ne pas utiliser Bootstrap ni d'images : une seule feuille CSS, un seul petit script chargé avec `defer`, la police du système, et un décor entièrement dessiné en CSS et en SVG intégré.
+- Les animations du décor n'utilisent que `transform` et `opacity`, que le navigateur peut animer sans recalculer la mise en page : elles ne pénalisent donc pas la performance.
+- L'accessibilité à 100 s'explique par les contrastes forts, la taille de police, le lien d'évitement, le focus visible, les libellés des boutons et le décor masqué aux lecteurs d'écran (`aria-hidden`). Les animations sont figées si l'utilisateur a demandé moins de mouvements.
 - Remarque d'Outiref non corrigée : l'URL contient un tiret bas (`page_cv`). C'est le nom de dépôt imposé par le TP, je l'ai donc gardé.
 
 ### Améliorations entre la V1 et la version finale
@@ -66,5 +76,7 @@ Tests faits le 14/12/2026 sur https://ethanboilot-coder.github.io/page_cv/
 - Easter egg : un clic sur le trou noir aspire toute la page en spirale ; 5 secondes plus tard, tout réapparaît dans une explosion. Petit script `js/app.js` chargé avec `defer`, API Web Animations, bouton accessible au clavier avec un libellé (`aria-label`), version simplifiée (fondu) si l'utilisateur demande moins d'animations.
 - « Combo cosmique » : si l'on clique sur le trou noir pendant l'explosion du système solaire, le script le détecte (en lisant la progression de l'animation CSS avec `getAnimations()`) et joue un autre effet : la page tremble et s'étire en « spaghettis » en changeant de couleur, le trou noir devient un trou blanc, puis tout ressort depuis le système solaire dans une explosion arc-en-ciel.
 - Un clic sur le crocodile le fait danser (avec des notes de musique) tout en continuant son trajet : un bouton invisible suit sa position avec `requestAnimationFrame`.
-- Ajout d'un numéro de version au fichier CSS (`style.css?v=11`) pour que les navigateurs chargent tout de suite le nouveau style.
+- Ajout d'un numéro de version au fichier CSS (`style.css?v=13`) pour que les navigateurs chargent tout de suite le nouveau style.
 - Après l'audit Outiref : `meta description` allongée de 163 à plus de 200 caractères, comme conseillé (200 à 300 signes), avec des mots-clés utiles (Saint-Étienne, réseau, stages).
+- Après le validateur CSS du W3C : 5 erreurs corrigées (propriété `mask` remplacée par `mask-image`, fonction `steps()` écrite avec une valeur standard, dégradés de l'explosion réécrits sans variables à l'intérieur).
+- Après une vérification manuelle : tous les textes passés à 16 px minimum (menu, dates, pied de page étaient à 15,2 px) et boutons des animations déplacés après le contenu pour un ordre de tabulation logique.
