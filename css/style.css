@@ -740,10 +740,10 @@ h3 {
   position: absolute;
   left: 0;
   top: 0;
-  width: 110px;
-  height: 48px;
+  width: 124px;
+  height: 57px;
   opacity: 0;
-  filter: drop-shadow(0 0 6px rgba(255, 90, 90, .45));
+  filter: drop-shadow(0 0 6px rgba(255, 90, 90, .45)) drop-shadow(0 4px 8px rgba(127, 227, 255, .35));
   animation: roadster 60s linear infinite 12s;
 }
 @keyframes roadster {
@@ -845,9 +845,22 @@ h3 {
 }
 
 @media (max-width: 639px) {
-  .voiture { width: 80px; height: 35px; }
+  .voiture { width: 90px; height: 41px; }
   .systeme-solaire { left: -10px; top: 20%; transform: scale(.7); }
 }
 @media (prefers-reduced-motion: reduce) {
   .voiture { display: none; }
+}
+
+/* Flammes des réacteurs de la voiture volante */
+.voiture .jet-bas,
+.voiture .jet-arriere {
+  transform-box: fill-box;
+  animation: flamme 0.18s ease-in-out infinite alternate;
+}
+.voiture .jet-bas { transform-origin: center top; }
+.voiture .jet-arriere { transform-origin: right center; }
+@keyframes flamme {
+  from { transform: scale(1, 1); opacity: 1; }
+  to   { transform: scale(.85, .7); opacity: .75; }
 }
