@@ -1,0 +1,229 @@
+/* CV Ethan Boilot – mobile first, police système, aucun framework */
+
+:root {
+  --bleu: #0b3d91;
+  --bleu-fonce: #072a66;
+  --texte: #1f2328;
+  --texte-doux: #4a5058;
+  --fond: #f6f8fa;
+  --carte: #ffffff;
+  --bordure: #d0d7de;
+  --accent: #e8f0fe;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem; /* 16 px */
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Lien d'évitement (accessibilité clavier) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: .5rem 1rem;
+  background: #fff;
+  color: var(--bleu-fonce);
+  z-index: 10;
+}
+.skip-link:focus {
+  left: 1rem;
+}
+
+/* Focus bien visible */
+a:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--bleu);
+}
+
+/* En-tête */
+.site-header {
+  background: var(--bleu-fonce);
+  color: #fff;
+  padding: 2rem 0 1rem;
+}
+.site-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.subtitle {
+  margin: .5rem 0 1rem;
+  font-size: 1.05rem;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+}
+.nav-list a {
+  display: inline-block;
+  padding: .4rem .6rem;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.nav-list a:hover {
+  background: rgba(255, 255, 255, .15);
+  text-decoration: underline;
+}
+
+/* Sections */
+main section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+main section:last-child {
+  border-bottom: 0;
+}
+h2 {
+  font-size: 1.5rem;
+  color: var(--bleu-fonce);
+  margin: 0 0 1rem;
+}
+h3 {
+  font-size: 1.1rem;
+  margin: 0 0 .25rem;
+}
+
+.highlight {
+  background: var(--accent);
+  border-left: 4px solid var(--bleu);
+  padding: .75rem 1rem;
+  border-radius: 4px;
+}
+
+/* Grille de cartes */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.card {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.card ul {
+  margin: .5rem 0 0;
+  padding-left: 1.2rem;
+}
+.card p {
+  margin: .5rem 0 0;
+}
+
+/* Chronologie */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline > li {
+  position: relative;
+  padding: 0 0 1.25rem 1.25rem;
+  border-left: 3px solid var(--bleu);
+}
+.timeline > li:last-child {
+  padding-bottom: 0;
+}
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: .35rem;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bleu);
+}
+.timeline p {
+  margin: .25rem 0;
+}
+.timeline ul {
+  margin: .25rem 0 0;
+  padding-left: 1.2rem;
+}
+.meta {
+  color: var(--texte-doux);
+  font-size: .95rem;
+}
+
+.tags {
+  padding-left: 1.2rem;
+}
+
+/* Bouton de contact */
+.btn {
+  display: inline-block;
+  padding: .75rem 1.25rem;
+  background: var(--bleu);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.btn:hover {
+  background: var(--bleu-fonce);
+  text-decoration: underline;
+}
+
+/* Pied de page */
+.site-footer {
+  background: var(--bleu-fonce);
+  color: #fff;
+  padding: 1rem 0;
+  margin-top: 1rem;
+  font-size: .95rem;
+}
+
+/* Tablette et plus */
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .site-header h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Grand écran */
+@media (min-width: 900px) {
+  #projets .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
