@@ -864,3 +864,70 @@ h3 {
   from { transform: scale(1, 1); opacity: 1; }
   to   { transform: scale(.85, .7); opacity: .75; }
 }
+
+/* --- Crocodile intergalactique en armure futuriste ---
+   Il sort du trou noir, traverse l'espace et arrive pile au moment
+   où le système solaire explose (même cycle de 40 s, explosion à 74 %). */
+.crocodile {
+  --depart-x: calc(95vw - 100px);
+  --depart-y: calc(58vh + 18px);
+  --arrivee-x: calc(9vw + 5px);
+  --arrivee-y: calc(16vh + 32px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 112px;
+  height: 48px;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(127, 227, 255, .45));
+  animation: croco 40s linear infinite;
+}
+@keyframes croco {
+  0%, 30% { opacity: 0; transform: translate(var(--depart-x), var(--depart-y)) scale(.05) rotate(0deg); }
+  31%     { opacity: 1; }
+  37%     { opacity: 1; transform: translate(calc(var(--depart-x) - 40px), calc(var(--depart-y) - 10px)) scale(1) rotate(10deg); }
+  55%     { transform: translate(calc((var(--depart-x) + var(--arrivee-x)) / 2), calc((var(--depart-y) + var(--arrivee-y)) / 2 + 30px)) scale(1) rotate(14deg); }
+  73.5%   { opacity: 1; transform: translate(var(--arrivee-x), var(--arrivee-y)) scale(1) rotate(12deg); }
+  /* explosion : il est projeté en tournoyant puis disparaît */
+  77%     { opacity: 1; transform: translate(calc(var(--arrivee-x) - 30px), calc(var(--arrivee-y) - 40px)) scale(.9) rotate(200deg); }
+  82%     { opacity: 0; transform: translate(calc(var(--arrivee-x) - 60px), calc(var(--arrivee-y) - 70px)) scale(.3) rotate(420deg); }
+  100%    { opacity: 0; transform: translate(calc(var(--arrivee-x) - 60px), calc(var(--arrivee-y) - 70px)) scale(.3) rotate(420deg); }
+}
+/* yeux en croix au moment de l'explosion */
+.crocodile .oeil-mort {
+  opacity: 0;
+  animation: oeil-mort 40s steps(1, end) infinite;
+}
+.crocodile .oeil-vivant {
+  animation: oeil-vivant 40s steps(1, end) infinite;
+}
+@keyframes oeil-mort {
+  0%, 74% { opacity: 0; }
+  74.1%, 100% { opacity: 1; }
+}
+@keyframes oeil-vivant {
+  0%, 74% { opacity: 1; }
+  74.1%, 100% { opacity: 0; }
+}
+.crocodile .jet-croc {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: flamme .15s ease-in-out infinite alternate;
+}
+.crocodile .antenne {
+  animation: clignote 1s steps(2, jump-none) infinite;
+}
+
+@media (max-width: 639px) {
+  .crocodile {
+    --depart-x: calc(100vw - 80px);
+    --depart-y: calc(66vh - 10px);
+    --arrivee-x: 0px;
+    --arrivee-y: calc(20vh + 20px);
+    width: 80px;
+    height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crocodile { display: none; }
+}
