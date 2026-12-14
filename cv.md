@@ -6,7 +6,7 @@
 
 Étudiant en première année de BTS SIO option SISR, je m'intéresse à l'administration des systèmes, aux réseaux et à leur sécurité. Autonome et polyvalent, je recherche une alternance pour mettre mes compétences au service d'une équipe informatique.
 
-**Ce que je cherche :** une alternance en systèmes et réseaux, rythme 2 semaines en cours / 2 semaines en entreprise, secteur de Saint-Étienne.
+**Ce que je cherche :** continuer à progresser en informatique et approfondir mes connaissances, en particulier dans le domaine de l'intelligence artificielle (IA).
 
 ## Compétences
 
