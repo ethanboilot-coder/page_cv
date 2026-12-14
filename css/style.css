@@ -666,8 +666,7 @@ h3 {
   opacity: .85;
   animation: derive 70s linear infinite;
 }
-.satellite .balise,
-.satellite use {
+#satellite .balise {
   animation: clignote 1.2s steps(2, jump-none) infinite;
 }
 @keyframes derive {
@@ -853,13 +852,13 @@ h3 {
 }
 
 /* Flammes des réacteurs de la voiture volante */
-.voiture .jet-bas,
-.voiture .jet-arriere {
+#voiture .jet-bas,
+#voiture .jet-arriere {
   transform-box: fill-box;
   animation: flamme 0.18s ease-in-out infinite alternate;
 }
-.voiture .jet-bas { transform-origin: center top; }
-.voiture .jet-arriere { transform-origin: right center; }
+#voiture .jet-bas { transform-origin: center top; }
+#voiture .jet-arriere { transform-origin: right center; }
 @keyframes flamme {
   from { transform: scale(1, 1); opacity: 1; }
   to   { transform: scale(.85, .7); opacity: .75; }
@@ -894,11 +893,11 @@ h3 {
   100%    { opacity: 0; transform: translate(calc(var(--arrivee-x) - 60px), calc(var(--arrivee-y) - 70px)) scale(.3) rotate(420deg); }
 }
 /* yeux en croix au moment de l'explosion */
-.crocodile .oeil-mort {
+#crocodile .oeil-mort {
   opacity: 0;
   animation: oeil-mort 40s steps(1, end) infinite;
 }
-.crocodile .oeil-vivant {
+#crocodile .oeil-vivant {
   animation: oeil-vivant 40s steps(1, end) infinite;
 }
 @keyframes oeil-mort {
@@ -909,12 +908,12 @@ h3 {
   0%, 74% { opacity: 1; }
   74.1%, 100% { opacity: 0; }
 }
-.crocodile .jet-croc {
+#crocodile .jet-croc {
   transform-box: fill-box;
   transform-origin: left center;
   animation: flamme .15s ease-in-out infinite alternate;
 }
-.crocodile .antenne {
+#crocodile .antenne {
   animation: clignote 1s steps(2, jump-none) infinite;
 }
 
@@ -1001,28 +1000,51 @@ body.aspiration {
   border-color: rgba(190, 240, 255, .95);
   box-shadow: 0 0 30px rgba(127, 227, 255, .9), inset 0 0 20px rgba(255, 120, 200, .7);
 }
-.annonce-cosmique {
-  position: fixed;
-  left: 50%;
-  top: 45%;
-  z-index: 60;
-  margin: 0;
-  padding: .8rem 1.4rem;
-  max-width: 90vw;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(205, 184, 255, .5);
-  border-radius: 999px;
-  background: rgba(14, 11, 38, .85);
-  color: #fff;
-  font-size: 1.15rem;
-  font-weight: 700;
-  text-align: center;
-  text-shadow: 0 0 12px rgba(143, 214, 255, .8);
-  box-shadow: 0 0 30px rgba(143, 110, 255, .5);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .4s;
+
+
+/* --- Crocodile danseur (clic sur le crocodile) --- */
+.crocodile {
+  overflow: visible;
 }
-.annonce-cosmique.visible {
-  opacity: 1;
+.bouton-croco {
+  position: fixed;
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: pointer;
+}
+.bouton-croco:focus-visible {
+  outline: 3px solid #ffd479;
+  outline-offset: 2px;
+}
+.crocodile .corps-croco {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+}
+.crocodile.danse .corps-croco {
+  animation: danse-croco .6s ease-in-out infinite;
+}
+@keyframes danse-croco {
+  0%   { transform: rotate(-14deg) translateY(0) scale(1, 1); }
+  25%  { transform: rotate(0deg) translateY(-7px) scale(.95, 1.08); }
+  50%  { transform: rotate(14deg) translateY(0) scale(1.05, .93); }
+  75%  { transform: rotate(0deg) translateY(-7px) scale(.95, 1.08); }
+  100% { transform: rotate(-14deg) translateY(0) scale(1, 1); }
+}
+.crocodile .note {
+  font-size: 12px;
+  fill: #ffd479;
+  opacity: 0;
+}
+.crocodile.danse .note {
+  animation: note 1.2s ease-out infinite;
+}
+.crocodile.danse .n2 { animation-delay: .4s; fill: #8fd6ff; }
+.crocodile.danse .n3 { animation-delay: .8s; fill: #ff9ad5; }
+@keyframes note {
+  0%   { opacity: 0; transform: translateY(6px); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px); }
 }

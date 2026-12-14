@@ -6,6 +6,8 @@
    l'effet change (la page est étirée en « spaghettis », le trou noir devient
    un trou blanc, et tout ressort depuis l'explosion du système solaire).
 
+   Clic sur le crocodile : il se met à danser tout en continuant son trajet.
+
    Utilise l'API Web Animations (aucune bibliothèque). */
 (() => {
   const bouton = document.querySelector('.bouton-trou-noir');
@@ -45,13 +47,6 @@
     const progression = (anim.currentTime % 40000) / 40000;
     return progression > 0.72 && progression < 0.9;
   };
-
-  // Message annoncé aussi aux lecteurs d'écran
-  const annonce = document.createElement('p');
-  annonce.className = 'annonce-cosmique';
-  annonce.setAttribute('role', 'status');
-  annonce.setAttribute('aria-live', 'polite');
-  document.body.append(annonce);
 
   bouton.addEventListener('click', async () => {
     if (enCours) return;
@@ -129,12 +124,7 @@
     await trouAvale.finished;
 
     /* ---------- 2. Cinq secondes de vide ---------- */
-    if (combo) {
-      annonce.textContent = 'Combo cosmique ! Supernova + trou noir = trou blanc…';
-      annonce.classList.add('visible');
-    }
     await attendre(5000);
-    annonce.classList.remove('visible');
 
     /* ---------- 3. Explosion et retour ---------- */
     // En combo, tout ressort depuis le système solaire qui a explosé
@@ -213,9 +203,35 @@
     elements.forEach((el) => (el.style.transformOrigin = ''));
     flash.remove();
     ondes.forEach((o) => o.remove());
-    annonce.textContent = '';
     document.body.classList.remove('aspiration', 'combo');
     bouton.disabled = false;
     enCours = false;
   });
+
+  /* ---------- Le crocodile danseur ---------- */
+  const croco = document.querySelector('.crocodile');
+  const boutonCroco = document.querySelector('.bouton-croco');
+  if (croco && boutonCroco && !reduit) {
+    boutonCroco.addEventListener('click', () => croco.classList.add('danse'));
+
+    // Le bouton invisible suit le crocodile pendant qu'il traverse l'écran
+    const suivreCroco = () => {
+      const opacite = parseFloat(getComputedStyle(croco).opacity);
+      const visible = opacite > 0.2 && !document.body.classList.contains('aspiration');
+      if (visible) {
+        const r = croco.getBoundingClientRect();
+        boutonCroco.style.left = r.left - 8 + 'px';
+        boutonCroco.style.top = r.top - 8 + 'px';
+        boutonCroco.style.width = r.width + 16 + 'px';
+        boutonCroco.style.height = r.height + 16 + 'px';
+        if (boutonCroco.hidden) boutonCroco.hidden = false;
+      } else {
+        if (!boutonCroco.hidden) boutonCroco.hidden = true;
+        // Il a disparu (aspiré ou soufflé par l'explosion) : fin de la danse
+        if (opacite < 0.02) croco.classList.remove('danse');
+      }
+      requestAnimationFrame(suivreCroco);
+    };
+    requestAnimationFrame(suivreCroco);
+  }
 })();
