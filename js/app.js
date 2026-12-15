@@ -8,6 +8,9 @@
 
    Clic sur le crocodile : il se met à danser tout en continuant son trajet.
 
+   Ambiance thermique : la page se réchauffe ou se refroidit selon la planète
+   de la section affichée (clic dans le menu ou défilement).
+
    Utilise l'API Web Animations (aucune bibliothèque). */
 (() => {
   const bouton = document.querySelector('.bouton-trou-noir');
@@ -234,4 +237,69 @@
     };
     requestAnimationFrame(suivreCroco);
   }
+
+  /* ---------- Ambiance thermique selon la planète affichée ---------- */
+  // Températures moyennes à la surface (ou au sommet des nuages pour les géantes)
+  const climats = {
+    profil:      { planete: 'mercure', nom: 'Mercure', temperature: '167 °C' },
+    competences: { planete: 'venus',   nom: 'Vénus',   temperature: '464 °C' },
+    formation:   { planete: 'terre',   nom: 'Terre',   temperature: '15 °C' },
+    experiences: { planete: 'mars',    nom: 'Mars',    temperature: '−63 °C' },
+    projets:     { planete: 'jupiter', nom: 'Jupiter', temperature: '−110 °C' },
+    interets:    { planete: 'saturne', nom: 'Saturne', temperature: '−140 °C' },
+    contact:     { planete: 'uranus',  nom: 'Uranus',  temperature: '−195 °C' }
+  };
+  const sections = [...document.querySelectorAll('main section[id]')].filter((s) => climats[s.id]);
+  const texteThermo = document.querySelector('.thermo-texte');
+  let climatActuel = null;
+
+  const appliquerClimat = (id) => {
+    if (id === climatActuel) return;
+    climatActuel = id;
+    const c = id && climats[id];
+    if (c) {
+      document.documentElement.dataset.climat = c.planete;
+      if (texteThermo) texteThermo.textContent = `${c.nom} · ${c.temperature}`;
+    } else {
+      delete document.documentElement.dataset.climat;
+    }
+  };
+
+  // La section « active » est la dernière dont le haut a dépassé le milieu de l'écran
+  const sectionActive = () => {
+    if (document.body.classList.contains('aspiration')) return climatActuel;
+    const bas = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    if (bas && sections.length) return sections[sections.length - 1].id;
+    let active = null;
+    for (const s of sections) {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.45) active = s.id;
+    }
+    return active;
+  };
+
+  let enAttente = false;
+  let verrouJusqua = 0; // pendant le défilement automatique après un clic, on garde le climat choisi
+  const surDefilement = () => {
+    if (enAttente || performance.now() < verrouJusqua) return;
+    enAttente = true;
+    requestAnimationFrame(() => {
+      enAttente = false;
+      appliquerClimat(sectionActive());
+    });
+  };
+  window.addEventListener('scroll', surDefilement, { passive: true });
+  window.addEventListener('resize', surDefilement);
+
+  // Clic sur une planète du menu : le climat change tout de suite
+  document.querySelectorAll('.nav-list a.planete').forEach((lien) => {
+    lien.addEventListener('click', () => {
+      const id = lien.getAttribute('href').slice(1);
+      if (!climats[id]) return;
+      appliquerClimat(id);
+      verrouJusqua = performance.now() + 1500;
+      setTimeout(surDefilement, 1550);
+    });
+  });
+
+  appliquerClimat(sectionActive());
 })();

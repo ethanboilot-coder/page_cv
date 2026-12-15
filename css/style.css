@@ -1052,3 +1052,143 @@ body.aspiration {
   20%  { opacity: 1; }
   100% { opacity: 0; transform: translateY(-14px); }
 }
+
+/* =========================================================
+   Ambiance thermique : la page se réchauffe ou se refroidit
+   selon la planète de la section affichée.
+   Le script place data-climat="mercure|venus|terre|…" sur <html>.
+   ========================================================= */
+:root {
+  --chaud: 0;
+  --froid: 0;
+  --braises: 0;
+  --neige: 0;
+  --teinte: transparent;
+  --bord-climat: var(--bordure);
+  --niveau: .5;
+  --couleur-thermo: #8fd6ff;
+}
+html[data-climat="mercure"] { --chaud: .6;  --braises: .5; --teinte: rgba(255, 190, 120, .06); --bord-climat: rgba(255, 170, 110, .45); --niveau: .75; --couleur-thermo: #ff9a3c; }
+html[data-climat="venus"]   { --chaud: 1;   --braises: 1;  --teinte: rgba(240, 200, 90, .12);  --bord-climat: rgba(255, 140, 70, .6);   --niveau: 1;   --couleur-thermo: #ff5a2e; }
+html[data-climat="terre"]   { --chaud: .12; --froid: .08;  --teinte: rgba(90, 200, 140, .05);  --bord-climat: rgba(130, 220, 170, .45); --niveau: .5;  --couleur-thermo: #5fd38a; }
+html[data-climat="mars"]    { --froid: .3;                 --teinte: rgba(200, 80, 40, .12);   --bord-climat: rgba(230, 130, 100, .45); --niveau: .34; --couleur-thermo: #9fc8ff; }
+html[data-climat="jupiter"] { --froid: .5;  --neige: .35;  --teinte: rgba(200, 150, 100, .08); --bord-climat: rgba(180, 210, 255, .45); --niveau: .24; --couleur-thermo: #8fc4ff; }
+html[data-climat="saturne"] { --froid: .72; --neige: .65;  --teinte: rgba(235, 215, 160, .06); --bord-climat: rgba(185, 225, 255, .5);  --niveau: .15; --couleur-thermo: #9fdcff; }
+html[data-climat="uranus"]  { --froid: 1;   --neige: 1;    --teinte: rgba(127, 216, 230, .1);  --bord-climat: rgba(200, 240, 255, .6);  --niveau: .05; --couleur-thermo: #c9f3ff; }
+
+.climat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease, background-color 1.4s ease;
+}
+.climat-teinte {
+  background-color: var(--teinte);
+}
+/* Chaleur : bords rouge-orangé et lueur qui monte du bas */
+.climat-chaud {
+  opacity: var(--chaud);
+  background:
+    linear-gradient(0deg, rgba(255, 110, 30, .38), rgba(255, 110, 30, 0) 45%),
+    radial-gradient(ellipse at center, rgba(255, 80, 20, 0) 50%, rgba(255, 80, 20, .35) 100%);
+}
+/* Froid : voile de givre bleuté sur les bords */
+.climat-froid {
+  opacity: var(--froid);
+  background:
+    linear-gradient(180deg, rgba(210, 240, 255, .28), rgba(210, 240, 255, 0) 30%),
+    radial-gradient(ellipse at center, rgba(170, 225, 255, 0) 45%, rgba(190, 235, 255, .4) 100%);
+}
+/* Braises qui montent */
+.braises {
+  inset: 0 0 -400px 0;
+  opacity: var(--braises);
+  background-image:
+    radial-gradient(2px 2px at 40px 360px, #ffb347, transparent),
+    radial-gradient(1.5px 1.5px at 150px 250px, #ff7a2e, transparent),
+    radial-gradient(2.5px 2.5px at 230px 120px, #ffd27a, transparent),
+    radial-gradient(1.5px 1.5px at 300px 300px, #ff9a3c, transparent),
+    radial-gradient(2px 2px at 90px 40px, #ff6a2e, transparent);
+  background-size: 340px 400px;
+  animation: braises 7s linear infinite;
+}
+@keyframes braises {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-400px); }
+}
+/* Neige qui tombe */
+.neige {
+  inset: -500px 0 0 0;
+  opacity: var(--neige);
+  background-image:
+    radial-gradient(2px 2px at 30px 60px, #fff, transparent),
+    radial-gradient(3px 3px at 140px 210px, rgba(255, 255, 255, .9), transparent),
+    radial-gradient(2px 2px at 220px 400px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 310px 120px, rgba(230, 245, 255, .95), transparent),
+    radial-gradient(1.5px 1.5px at 380px 330px, #fff, transparent);
+  background-size: 420px 500px;
+  animation: neige 12s linear infinite;
+}
+@keyframes neige {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-60px, 500px); }
+}
+
+/* Les cartes et la chronologie prennent la couleur du climat */
+.card,
+.highlight {
+  transition: border-color 1.4s ease, transform .2s, box-shadow .2s;
+}
+html[data-climat] .card {
+  border-color: var(--bord-climat);
+}
+
+/* Petit thermomètre en bas de l'écran */
+.thermometre {
+  position: fixed;
+  left: .75rem;
+  bottom: .75rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .8rem .35rem .5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: rgba(14, 11, 38, .85);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+html[data-climat] .thermometre {
+  opacity: 1;
+  transform: none;
+}
+.thermo-tube {
+  position: relative;
+  width: 8px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.thermo-niveau {
+  position: absolute;
+  inset: 0;
+  background: var(--couleur-thermo);
+  box-shadow: 0 0 8px var(--couleur-thermo);
+  transform-origin: bottom;
+  transform: scaleY(var(--niveau));
+  transition: transform 1.2s ease, background-color 1.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .braises,
+  .neige {
+    display: none;
+  }
+}
